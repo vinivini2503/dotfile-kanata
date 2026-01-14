@@ -1,2 +1,2 @@
 # dotfile-kanata
-# dotfile-kanata
+Minhas configuração do Kanata :)
