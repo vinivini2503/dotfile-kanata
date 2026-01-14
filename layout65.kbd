@@ -1,0 +1,55 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+  ;; Linha 1 (15 teclas): grv até del
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc  del
+  ;; Linha 2 (15 teclas): tab até pgup
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \     pgup
+  ;; Linha 3 (14 teclas): caps até pgdn
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret        pgdn
+  ;; Linha 4 (14 teclas): lsft até end
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft up        end
+  ;; Linha 5 (8 teclas): modifiers e setas
+  lctl lmet lalt           spc            ralt      left down rght
+)
+
+(defalias
+  ;; SpaceFN: Tap = Espaço, Hold = Camada spacefn
+  spc_fn (tap-hold 200 200 spc (layer-while-held spacefn))
+
+  ;; Mapeamento direto das teclas de acento (Dead Keys no US-Intl)
+  agudo '      ;; ' (Aspas simples) é o Dead Key para Agudo (´)
+  crase grv    ;; grv (Grave/Crase) é o Dead Key para Crase (`)
+  circ S-6     ;; S-6 (Shift + 6) é o Dead Key para Circunflexo (^)
+  til S-grv    ;; S-grv (Shift + Grave) é o Dead Key para Til (~)
+)
+
+(deflayer base
+  ;; Camada Base (66 teclas no total)
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc  del
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \     pgup
+  esc  a    s    d    f    g    h    j    k    l    ;    '    ret        pgdn
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft up        end
+  lctl lmet lalt           @spc_fn        ralt      left down rght
+)
+
+(deflayer spacefn
+  ;; Camada SpaceFN (Agora com exatamente 66 itens)
+  
+  ;; Linha 1: 15 underscores (Faltava um aqui)
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _     _
+
+  ;; Linha 2: 15 itens
+  _    _  up   _  _  _    _    _    _    _    @crase    _    _     _     _
+
+  ;; Linha 3: 14 itens
+  _    left   down rght    _      _    _    @circ   @agudo    @til _    _    _           _
+
+  ;; Linha 4: 14 itens
+  _    _      _    _       _      _    _    _    _    _    _    _    _           _
+
+  ;; Linha 5: 8 itens
+  _    _      _            _           _         _    _    _
+)
